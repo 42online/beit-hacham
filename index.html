@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="בלי חציבות, בלי ידע קודם - אנחנו מביאים לכם את כל מה שאתם צריכים בשביל להפוך את הבית לבית חכם בשעה.">
+<meta property="og:title" content="בית חכם לעצלנים">
+<meta property="og:description" content="בלי חציבות, בלי ידע קודם - אנחנו מביאים לכם את כל מה שאתם צריכים בשביל להפוך את הבית לבית חכם בשעה.">
+<meta property="og:image" content="img/room-on.jpg">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%232457c5' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232457c5'/%3E%3C/svg%3E">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>בית חכם לעצלנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap">
+<style>
+/* Layout: an airy product page. Light cool grey, one blue. The living room sits in a wide frame
+   with a frosted "home app" panel beside it; devices are shown as studio renders on soft light. */
+:root{
+  --paper:#eef1f5; --paper-2:#e6eaf0; --surface:#ffffff; --ink:#0f1a2e; --muted:#5b6679; --line:#dce2ea;
+  --blue:#2456d6; --blue-2:#5b8cff; --blue-soft:#e3ebfd; --on-blue:#ffffff;
+  --deep:#0c1628; --deep-2:#13203a; --deep-ink:#eef2f8; --deep-muted:#9fadc4; --deep-line:#22304b;
+  --shadow:0 30px 60px -30px rgba(15,26,46,.35);
+  --font:"Alef",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e131c; --paper-2:#121926; --surface:#161e2b; --ink:#e9eef6; --muted:#9aa6b8; --line:#243044;
+  --blue:#7ea4ff; --blue-2:#a9c2ff; --blue-soft:#1b2944; --on-blue:#0c1424;
+  --deep:#080d16; --deep-2:#0f1726; --deep-ink:#eef2f8; --deep-muted:#9aa6b8; --deep-line:#1f2b42;
+  --shadow:0 30px 60px -30px rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e131c; --paper-2:#121926; --surface:#161e2b; --ink:#e9eef6; --muted:#9aa6b8; --line:#243044;
+  --blue:#7ea4ff; --blue-2:#a9c2ff; --blue-soft:#1b2944; --on-blue:#0c1424;
+  --deep:#080d16; --deep-2:#0f1726; --deep-ink:#eef2f8; --deep-muted:#9aa6b8; --deep-line:#1f2b42;
+  --shadow:0 30px 60px -30px rgba(0,0,0,.6); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.7;direction:rtl;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font);font-weight:400;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.label{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--blue)}
+.label::before{content:"";width:22px;height:1px;background:currentColor}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:999px;padding:16px 28px;font-weight:700;font-size:16px;text-decoration:none;background:var(--ink);color:var(--paper);transition:transform .25s,box-shadow .25s,background .25s;box-shadow:0 12px 24px -14px rgba(15,26,46,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(15,26,46,.7)}
+.btn .arr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.14);transition:transform .25s}
+.btn:hover .arr{transform:translateX(-3px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);}
+.btn.ghost:hover{background:var(--surface);box-shadow:inset 0 0 0 1px var(--ink)}
+.link{font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.link span{border-bottom:1px solid var(--line);transition:border-color .2s}
+.link:hover span{border-color:var(--blue)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,var(--blue),var(--blue-2));display:grid;place-items:center;box-shadow:0 6px 14px -6px var(--blue)}
+.mark svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo b{font-weight:700;font-size:19px;letter-spacing:-.01em}
+nav{display:flex;align-items:center;gap:32px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav .btn{padding:10px 18px;font-size:14px;color:var(--paper);box-shadow:none}
+.logo b,nav .btn{white-space:nowrap}
+@media (max-width:860px){nav a:not(.btn){display:none}}
+@media (max-width:420px){.logo b{font-size:17px}nav .btn{padding:9px 14px;font-size:13px}}
+
+/* hero: the living room fills the first screen. The photo and the shutter layer share one 4:3 box
+   that is scaled to cover the hero, so the shutter stays locked to the window at any screen size. */
+.hero{--hh:max(620px,min(1100px,calc(100svh - 61px)));position:relative;height:var(--hh);overflow:hidden;background:#0b111c;color:#fff;padding:0}
+.hero-media{position:absolute;inset:0}
+.scene{position:absolute;inset:0;overflow:hidden}
+.cover{position:absolute;top:50%;left:50%;width:max(100%,calc(var(--hh) * 4 / 3));aspect-ratio:4/3;transform:translate(-50%,-50%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.1s ease}
+.cover img.show{opacity:1}
+.shutter-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tex-movie,.tex-off{opacity:0;transition:opacity 1.1s ease}
+.scene[data-mode="movie"] .tex-movie,.scene[data-mode="off"] .tex-off{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(270deg,rgba(6,10,20,.82) 0%,rgba(6,10,20,.55) 34%,rgba(6,10,20,0) 62%),
+  linear-gradient(0deg,rgba(6,10,20,.5) 0%,rgba(6,10,20,0) 28%)}
+.hero-copy{position:absolute;inset:0;display:flex;align-items:center}
+.hero-text{max-width:540px;display:flex;flex-direction:column;gap:26px}
+.hero h1{font-size:clamp(54px,7vw,112px);line-height:.98;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 b{display:block;font-weight:700;background:linear-gradient(90deg,#c9d8ff,#7ea4ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:20px;color:rgba(255,255,255,.86);max-width:40ch}
+.ctas{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.ctas .row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero .btn{background:#fff;color:#0f1a2e;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.hero .btn .arr{background:rgba(15,26,46,.08)}
+.hero .btn.ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.16)}
+.hero .link{color:#fff}
+.hero .link span{border-color:rgba(255,255,255,.4)}
+.said{position:absolute;z-index:3;top:24px;left:50%;transform:translate(-50%,-8px);max-width:calc(100% - 48px);display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(10,16,28,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:15px;white-space:nowrap;opacity:0;transition:opacity .4s,transform .4s}
+.said.show{opacity:1;transform:translate(-50%,0)}
+.said .wave{display:flex;gap:3px;align-items:center;height:16px}
+.said .wave i{width:3px;border-radius:2px;background:#8fb0ff;animation:wave 1s ease-in-out infinite}
+.said .wave i:nth-child(1){height:6px}.said .wave i:nth-child(2){height:14px;animation-delay:.15s}.said .wave i:nth-child(3){height:9px;animation-delay:.3s}.said .wave i:nth-child(4){height:12px;animation-delay:.45s}
+@keyframes wave{50%{transform:scaleY(.4)}}
+.scroll-cue{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);width:26px;height:40px;border-radius:14px;border:1.5px solid rgba(255,255,255,.5)}
+.scroll-cue::after{content:"";position:absolute;top:8px;left:50%;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+
+/* the home panel: dark glass over the photo on wide screens */
+.panel-dock{position:absolute;inset:0;pointer-events:none}
+.panel-dock .wrap{height:100%;display:flex;align-items:center;justify-content:flex-end}
+.panel{pointer-events:auto;width:280px;background:rgba(10,16,28,.5);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);color:#fff}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.panel-head h3{font-size:20px;font-weight:700;letter-spacing:0}
+.panel-head span{font-size:13px;color:rgba(255,255,255,.65)}
+.ptitle{font-size:12px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+.say{display:flex;flex-direction:column;gap:7px}
+.say button{text-align:right;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;padding:7px 10px;border-radius:12px;font-size:13.5px;line-height:1.4;display:flex;gap:9px;align-items:center;transition:border-color .2s,background .2s}
+.say button:hover{background:rgba(255,255,255,.12)}
+.say button[aria-pressed="true"]{border-color:#8fb0ff;background:rgba(91,140,255,.28)}
+.say .mic{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:.2s}
+.say button[aria-pressed="true"] .mic{background:#7ea4ff}
+.say .mic svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.star{color:var(--blue);font-weight:700;font-size:.75em;margin-inline-start:2px}
+.panel .star{color:#a9c2ff}
+.devices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.devices li{display:flex;flex-direction:column;gap:0;padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.07);font-size:12px;line-height:1.3;transition:background .3s;min-width:0}
+.devices li::after{font-size:11px;color:rgba(255,255,255,.55);content:"כבוי"}
+.devices li.on{background:rgba(245,196,107,.22)}
+.devices li.on::after{content:"דולק";color:#f5c46b;font-weight:700}
+#l-shutter::after{content:"פתוח"}
+#l-shutter.closed{background:rgba(91,140,255,.28)}
+#l-shutter.closed::after{content:"סגור";color:#a9c2ff;font-weight:700}
+#ac::after{content:"כבוי"}
+#ac.on{background:rgba(91,140,255,.28)}
+#ac.on::after{content:"24°";color:#a9c2ff;font-weight:700}
+.panel .note{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5}
+.panel-head h3{font-size:16px}
+.say{gap:5px}
+.say .mic{width:22px;height:22px}
+.say .mic svg{width:11px;height:11px}
+.devices li::after{font-size:10.5px}
+.panel .note{font-size:11px}
+.panel-dock .wrap{align-items:flex-end;padding-bottom:40px}
+
+/* phones and tablets: photo with the headline first, the panel right under it */
+@media (max-width:960px){
+  .hero{--hh:clamp(560px,86svh,780px);height:auto;background:#0b111c}
+  .hero-media{position:relative;height:var(--hh)}
+  .cover{left:32%}
+  .shade{background:linear-gradient(0deg,rgba(6,10,20,.88) 0%,rgba(6,10,20,.5) 42%,rgba(6,10,20,0) 68%)}
+  .hero-copy{align-items:flex-end;padding-bottom:36px}
+  .hero h1{font-size:clamp(48px,13vw,76px)}
+  .hero .lead{font-size:18px}
+  .scroll-cue{display:none}
+  .panel-dock{position:static;pointer-events:auto;padding-block:8px 36px}
+  .panel-dock .wrap{display:block}
+  .panel{width:auto;max-width:640px;margin:0 auto;background:rgba(255,255,255,.05);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+}
+@media (max-width:480px){.ctas>.btn{width:100%}.devices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* sections */
+section{padding-block:120px}
+@media (max-width:700px){section{padding-block:80px}}
+.sec-head{display:flex;flex-direction:column;gap:18px;margin-bottom:56px;max-width:760px}
+.sec-head h2{font-size:clamp(36px,4.6vw,62px)}
+@media (max-width:700px){.sec-head{margin-bottom:36px}}
+
+/* why */
+.why{padding-block:130px 40px}
+.why-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.why h2{font-size:clamp(40px,5vw,72px);line-height:1.05}
+.why h2 span{display:block;color:var(--blue);font-weight:700}
+.why-body{display:flex;flex-direction:column;gap:32px;padding-top:12px}
+.why-body>p{font-size:22px;line-height:1.7;color:var(--muted)}
+.why-card{display:flex;gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:var(--shadow)}
+.why-card .pct{flex:none;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:58px;font-weight:700;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,var(--blue-2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.why-card p{font-size:20px;line-height:1.6}
+@media (max-width:860px){.why{padding-block:80px 20px}.why-grid{grid-template-columns:1fr;gap:28px}.why-card{flex-direction:column;align-items:flex-start;gap:12px}}
+
+/* can do */
+.cando{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cando li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:22px;min-width:0;transition:transform .3s,box-shadow .3s}
+.cando li:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cando .top{display:flex;align-items:center;justify-content:space-between}
+.cando .n{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.1em}
+.cando .ic{width:48px;height:48px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center}
+.cando .ic svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cando p{font-size:20px;line-height:1.6}
+.footnote{margin-top:24px;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.cando{grid-template-columns:1fr}}
+
+/* kit */
+.kit{background:var(--deep);color:var(--deep-ink);position:relative;overflow:hidden}
+.kit::before{content:"";position:absolute;width:900px;height:900px;top:-450px;right:-300px;border-radius:50%;background:radial-gradient(circle,rgba(91,140,255,.18),transparent 65%);pointer-events:none}
+.kit .wrap{position:relative}
+.kit .label{color:#8fb0ff}
+.kit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.item{display:flex;flex-direction:column;gap:18px;min-width:0}
+.pic{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#ffffff 0%,#eef1f5 45%,#d9dfe8 100%);display:grid;place-items:center}
+.pic::after{content:"";position:absolute;left:18%;right:18%;bottom:20%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,26,46,.28),transparent);filter:blur(2px)}
+.qtyb{position:absolute;top:14px;inset-inline-start:14px;z-index:2;font-weight:700;font-size:13px;background:#0f1a2e;color:#fff;border-radius:999px;padding:4px 12px}
+.item h3{font-size:20px;font-weight:700;line-height:1.4;letter-spacing:0}
+@media (max-width:1000px){.kit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.kit-grid{gap:14px}.item h3{font-size:16px}}
+
+/* device renders (pure CSS, generic shapes) */
+.dev{position:relative;z-index:1}
+.d-switch{width:44%;aspect-ratio:1;border-radius:16%;background:linear-gradient(150deg,#ffffff,#e7ebf1);box-shadow:0 24px 40px -20px rgba(15,26,46,.45),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(15,26,46,.06)}
+.d-switch::before{content:"";position:absolute;inset:15%;border-radius:12%;background:linear-gradient(165deg,#fdfdfe,#edf0f4);box-shadow:0 4px 10px -3px rgba(15,26,46,.22),inset 0 1px 0 #fff}
+.d-switch::after{content:"";position:absolute;width:6%;aspect-ratio:1;border-radius:50%;background:#3b7bff;box-shadow:0 0 10px 3px rgba(59,123,255,.55);left:47%;bottom:24%}
+.d-puck{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#4a5368,#161c2a 62%,#0c111c);box-shadow:0 26px 40px -18px rgba(15,26,46,.6),inset 0 2px 2px rgba(255,255,255,.12)}
+.d-puck::before{content:"";position:absolute;inset:22%;border-radius:50%;border:1.5px solid rgba(143,176,255,.55);box-shadow:0 0 14px rgba(91,140,255,.35)}
+.d-puck::after{content:"";position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:#7ea4ff;box-shadow:0 0 8px 2px rgba(126,164,255,.7);top:10%;left:46.5%}
+.d-hub{width:56%;aspect-ratio:1.55;border-radius:22%/34%;background:linear-gradient(160deg,#ffffff,#e4e9f0);box-shadow:0 24px 40px -20px rgba(15,26,46,.45),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(15,26,46,.07)}
+.d-hub::before{content:"";position:absolute;width:5%;aspect-ratio:1;border-radius:50%;background:#3b7bff;box-shadow:0 0 8px 2px rgba(59,123,255,.55),14px 0 0 0 #c6ccd6,28px 0 0 0 #c6ccd6;top:46%;left:36%}
+.d-hub::after{content:"";position:absolute;left:12%;right:12%;bottom:14%;height:1px;background:rgba(15,26,46,.08)}
+.d-spk{width:56%;aspect-ratio:1.45;border-radius:50%;background:radial-gradient(rgba(15,26,46,.18) 1px,transparent 1.4px) 0 0/7px 7px,radial-gradient(circle at 40% 30%,#f4f6f9,#cfd5de 75%);box-shadow:0 26px 40px -18px rgba(15,26,46,.5),inset 0 -6px 10px rgba(15,26,46,.12),inset 0 3px 4px rgba(255,255,255,.7)}
+.d-spk::before{content:"";position:absolute;width:4.5%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.9),10px 0 0 0 #fff,20px 0 0 0 #fff,30px 0 0 0 #fff;top:48%;left:39%}
+
+.ac-scene{position:relative;z-index:1;width:86%;height:auto}
+.pic .photo{position:relative;z-index:1;width:60%;max-width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 26px 40px -18px rgba(15,26,46,.55),inset 0 0 0 1px rgba(0,0,0,.05)}
+.credit{font-size:12px;color:var(--muted)}
+.credit a{color:inherit}
+.ac-scene .w{opacity:.25;animation:irw 1.8s ease-in-out infinite}
+.ac-scene .w2{animation-delay:.25s}.ac-scene .w3{animation-delay:.5s}
+@keyframes irw{30%{opacity:1}70%{opacity:.25}}
+.more{margin-top:72px;padding:32px;border-radius:24px;background:var(--deep-2);border:1px solid var(--deep-line);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.more p{font-size:21px;max-width:48ch}
+.more .btn{background:#fff;color:#0f1a2e;box-shadow:none}
+.more .btn .chev{display:inline-block;transition:transform .25s}
+.more .btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+
+/* builder */
+#build{padding-block:80px 40px}
+.builder{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:960px){.builder{grid-template-columns:1fr}}
+.addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:600px){.addons{grid-template-columns:1fr}}
+.addon{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,box-shadow .2s}
+.addon.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.addon h3{font-weight:700;font-size:17px;letter-spacing:0}
+.addon p{font-size:15px;color:var(--muted)}
+.qty{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px;line-height:1;display:grid;place-items:center;transition:border-color .2s}
+.qty button:hover{border-color:var(--blue)}
+.qty output{min-width:2ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.summary{position:sticky;top:calc(env(safe-area-inset-top,0px) + 90px);background:var(--deep);color:var(--deep-ink);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+.summary h3{font-size:26px;font-weight:700}
+.summary ul{list-style:none;padding:0;margin:18px 0 12px;display:grid}
+.summary li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--deep-line);padding-block:10px;font-size:16px}
+.summary li .q{font-variant-numeric:tabular-nums;color:#8fb0ff;font-weight:700}
+.summary li.base{color:var(--deep-muted)}
+.summary li.base .q{color:var(--deep-muted);font-weight:400}
+.summary .count{font-size:15px;color:var(--deep-muted)}
+.summary .btn{background:linear-gradient(90deg,var(--blue-2),#2456d6);color:#fff;width:100%;margin-top:22px;box-shadow:none}
+.summary .hint{margin-top:12px;font-size:14px;color:var(--deep-muted);min-height:1.5em}
+
+/* install */
+.install-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.install-grid .sec-head{margin-bottom:0;position:sticky;top:120px}
+.install-body{display:flex;flex-direction:column;gap:20px}
+.intro{font-size:24px;line-height:1.6}
+.wa{display:flex;gap:18px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;font-size:18px;box-shadow:var(--shadow)}
+.wa .ico{flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--blue),var(--blue-2));display:grid;place-items:center}
+.wa .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notice{display:flex;gap:14px;padding:22px 24px;border-radius:20px;background:var(--paper-2);font-size:16px;color:var(--muted)}
+.notice svg{flex:none;width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.notice b{color:var(--ink)}
+@media (max-width:860px){.install-grid{grid-template-columns:1fr;gap:28px}.install-grid .sec-head{position:static}}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr;gap:20px}}
+details{border-bottom:1px solid var(--line);padding-block:24px}
+details:first-child{border-top:1px solid var(--line)}
+summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;font-size:18px;color:var(--blue);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--muted);max-width:60ch}
+
+/* closing band */
+.final{position:relative;padding:0;color:#f1f4f9;overflow:hidden;background:#0c1628}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,28,.1),rgba(8,14,28,.85) 68%)}
+.final .wrap{position:relative;z-index:1;padding-block:150px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.final .label{color:#a9c2ff}
+.final h2{font-size:clamp(40px,5.4vw,72px);max-width:13ch}
+.final p{max-width:40ch;color:rgba(241,244,249,.82);font-size:19px}
+.final .btn{background:#fff;color:#0f1a2e;margin-top:8px}
+.final .btn .arr{background:rgba(15,26,46,.08)}
+@media (max-width:700px){.final .wrap{padding-block:100px}.final::after{background:linear-gradient(180deg,rgba(8,14,28,.35),rgba(8,14,28,.85))}}
+
+footer{padding-block:40px;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0"/></svg></span><b>בית חכם לעצלנים</b></a>
+    <nav aria-label="ניווט ראשי">
+      <a href="#can-do">מה אפשר לעשות</a>
+      <a href="#install">איך מתקינים</a>
+      <a href="#faq">שאלות</a>
+      <a class="btn" href="#kit">מה כלול בערכה</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="בית חכם לעצלנים">
+    <div class="hero-media">
+      <div class="scene" id="scene">
+        <div class="cover">
+          <img src="img/room-off.jpg" id="img-off" alt="סלון בערב, כל האורות כבויים">
+          <img src="img/room-on.jpg" id="img-on" class="show" alt="סלון בערב, כל ארבעת האורות דולקים">
+          <img src="img/room-movie.jpg" id="img-movie" alt="סלון במצב סרט: הטלוויזיה דולקת, רק פס הלד ומנורת השולחן דולקים בעמעום">
+          <svg class="shutter-layer" viewBox="0 0 1448 1086" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <clipPath id="shutter-clip"><polygon id="shutter-poly" points="997,151 1269,84 1269,84 997,151"/></clipPath>
+              <clipPath id="glass-clip"><polygon points="997,151 1269,84 1269,682 1235,687 1205,692 1175,697 1145,700 997,700"/></clipPath>
+              <linearGradient id="rail-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g clip-path="url(#glass-clip)"><rect id="shutter-shadow" x="990" y="95" width="285" height="9" fill="url(#rail-grad)" opacity="0"/></g>
+            <g clip-path="url(#shutter-clip)">
+              <g id="shutter-img" transform="translate(0,0)">
+                <image class="tex tex-on" href="img/shutter-tex.jpg" x="990" y="90" width="285" height="612"/>
+                <image class="tex tex-movie" href="img/shutter-tex-movie.jpg" x="990" y="90" width="285" height="612"/>
+                <image class="tex tex-off" href="img/shutter-tex-off.jpg" x="990" y="90" width="285" height="612"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="said" id="said" aria-live="polite"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="said-text"></span></div>
+      <div class="hero-copy">
+        <div class="wrap" style="width:100%">
+          <div class="hero-text">
+            <h1>בית חכם <b>לעצלנים</b></h1>
+            <p class="lead">בלי חציבות, בלי ידע קודם - אנחנו מביאים לכם את כל מה שאתם צריכים בשביל להפוך את הבית לבית חכם בשעה.</p>
+          </div>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
+    </div>
+
+    <div class="panel-dock">
+      <div class="wrap">
+        <aside class="panel" aria-label="שליטה בסלון">
+          <div class="panel-head"><h3>נסו בעצמכם</h3><span>סלון</span></div>
+          <div class="say" role="group" aria-label="פקודות קוליות">
+            <button type="button" id="cmd-light" aria-pressed="false"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="txt">״היי גוגל, תדליק את האור בסלון״</span><sup class="star">*</sup></button>
+            <button type="button" id="cmd-movie" aria-pressed="false"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="txt">״היי גוגל, אני רואה סרט״</span><sup class="star">*</sup></button>
+            <button type="button" id="cmd-ac" aria-pressed="false"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="txt">״היי גוגל, מזגן על 24 מעלות״</span><sup class="star">*</sup></button>
+            <button type="button" id="cmd-night" aria-pressed="false"><span class="mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="txt">״היי גוגל, לילה טוב״</span><sup class="star">*</sup></button>
+          </div>
+          <ul class="devices">
+            <li id="l-spots">ספוטים</li>
+            <li id="l-led">פס לד</li>
+            <li id="l-table">מנורת שולחן</li>
+            <li id="l-floor">מנורת עמידה</li>
+            <li id="ac">מזגן</li>
+            <li id="l-shutter">תריס</li>
+          </ul>
+          <p class="note">* נכון להיום גוגל הום לא מבין עברית, והפקודות יינתנו בשפה האנגלית.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <div class="wrap why-grid">
+      <h2>מה רציתם? <span>בית חכם. זה הכל.</span></h2>
+      <div class="why-body">
+        <p>אתם ממש לא רוצים ללמוד לתכנת פקד ביתי, להשוות בין אלפי מוצרים, להבין מה ההבדל בין מוצרי וויפיי לזיגבי או בכלל לדעת מה זה זיגבי.</p>
+        <div class="why-card">
+          <b class="pct" aria-hidden="true">95%</b>
+          <p>אז אנחנו עשינו את כל העבודה בשבילכם, והכנו לכם ערכה בסיסית שמתאימה ל95% מהצרכים והאנשים.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="can-do">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">יכולות</span>
+        <h2>מה תוכלו לעשות בבית החכם שלכם?</h2>
+      </div>
+      <ol class="cando">
+        <li>
+          <div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4.9 1 .9 1.7V16h5.2v-.4c0-.7.3-1.3.9-1.7A6 6 0 0 0 12 3z"/></svg></span><span class="n">01</span></div>
+          <p>לכבות ולהדליק את התאורה והמזגן מהסמארטפון או בעזרת שליטה קולית (״היי גוגל, תכבה את כל האורות״)<sup class="star">*</sup></p>
+        </li>
+        <li>
+          <div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="n">02</span></div>
+          <p>לקבוע לו״ז קבוע למכשירים (למשל שהמזגן יכבה לבד כל יום כשאתם יוצאים מהבית וידלק לפני שאתם חוזרים מהעבודה)</p>
+        </li>
+        <li>
+          <div class="top"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M10 9.5v5l4-2.5z"/></svg></span><span class="n">03</span></div>
+          <p>ליצור תרחישים - (למשל מצב ״צפייה בסרט״ עם אורות חלשים)</p>
+        </li>
+      </ol>
+      <p class="footnote">* נכון להיום גוגל הום לא מבין עברית, והפקודות יינתנו בשפה האנגלית.</p>
+    </div>
+  </section>
+
+  <section id="kit" class="kit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">הערכה</span>
+        <h2>מה כלול בערכה?</h2>
+      </div>
+      <div class="kit-grid">
+        <div class="item">
+          <div class="pic"><span class="qtyb">5 יחידות</span><span class="dev d-switch" aria-hidden="true"></span></div>
+          <h3>5 מתגי תאורה חכמים</h3>
+        </div>
+        <div class="item">
+          <div class="pic">
+            <svg class="ac-scene" viewBox="0 0 200 250" aria-hidden="true">
+              <defs>
+                <linearGradient id="acg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e7ee"/></linearGradient>
+                <radialGradient id="pkg" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#4a5368"/><stop offset=".6" stop-color="#161c2a"/><stop offset="1" stop-color="#0c111c"/></radialGradient>
+                <filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0f1a2e" flood-opacity=".28"/></filter>
+              </defs>
+              <!-- wall AC unit -->
+              <g filter="url(#sh)">
+                <rect x="58" y="52" width="128" height="44" rx="11" fill="url(#acg)"/>
+              </g>
+              <rect x="66" y="82" width="112" height="6" rx="3" fill="#cfd6e0"/>
+              <rect x="70" y="89" width="104" height="2" rx="1" fill="#dde2ea"/>
+              <circle cx="172" cy="64" r="2.4" fill="#3b7bff"/>
+              <!-- controller -->
+              <g filter="url(#sh)">
+                <rect x="22" y="168" width="44" height="44" rx="12" fill="url(#pkg)"/>
+              </g>
+              <circle cx="44" cy="190" r="10" fill="none" stroke="#8fb0ff" stroke-opacity=".6" stroke-width="1.4"/>
+              <circle cx="44" cy="174" r="2" fill="#7ea4ff"/>
+              <!-- IR waves from the controller toward the AC -->
+              <g fill="none" stroke="#3b7bff" stroke-width="3" stroke-linecap="round" transform="rotate(-48 52 176)">
+                <path class="w w1" d="M66 166a14 14 0 0 1 0 20"/>
+                <path class="w w2" d="M76 159a26 26 0 0 1 0 34"/>
+                <path class="w w3" d="M86 152a38 38 0 0 1 0 48"/>
+              </g>
+            </svg>
+          </div>
+          <h3>פקד חכם שיהפוך את המזגן שלכם לחכם</h3>
+        </div>
+        <div class="item">
+          <div class="pic"><span class="dev d-hub" aria-hidden="true"></span></div>
+          <h3>בקר שישלוט בכל המכשירים</h3>
+        </div>
+        <div class="item">
+          <div class="pic has-photo"><img class="photo" src="img/google-home-mini.jpg" alt="רמקול חכם של גוגל הום, מבט מלמעלה, עם ארבע נוריות דולקות"></div>
+          <h3>רמקול חכם של גוגל הום</h3>
+        </div>
+      </div>
+      <div class="more">
+        <p>רוצים להפוך את הבית שלכם ליותר חכם? הנה אפשרויות נוספות שתוכלו להוסיף לערכה הבסיסית.</p>
+        <button class="btn" type="button" id="more-btn" aria-expanded="false" aria-controls="build">לרכיבים הנוספים <span class="chev" aria-hidden="true">▾</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="build" hidden>
+    <div class="wrap">
+      <div class="builder">
+        <div class="addons" id="addons"></div>
+        <aside class="summary" aria-live="polite">
+          <h3>הערכה שלי</h3>
+          <ul id="sum-list"></ul>
+          <p class="count" id="sum-count"></p>
+          <button class="btn" type="button" id="copy">העתקת הרשימה</button>
+          <p class="hint" id="copy-hint">שלחו לנו את הרשימה ונחזור אליכם עם הצעה.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap install-grid">
+      <div class="sec-head">
+        <span class="label">התקנה</span>
+        <h2>איך מתקינים?</h2>
+      </div>
+      <div class="install-body">
+        <p class="intro">בעבר כדי להפוך את הבית לחכם היה צריך להוציא עשרות אלפי שקלים וליצור הכנות. היום התהליך הוא פשוט וקל.</p>
+        <div class="wa">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13.5h4"/></svg></span>
+          <p>אתם תקבלו מאיתנו מדריך AI בווטסאפ שיעזור לכם עם תהליך ההתקנה, ההגדרות הראשוניות ויעזור לכם בכל שלב עד שתוכלו לזרוק לחלל האוויר שאתה הולך לישון וכל האורות בבית ייכבו והתריס של החלון ירד.</p>
+        </div>
+        <p class="notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span><b>שימו לב:</b> התקנה של מתגי התאורה צריכה להתבצע על ידי חשמלאי מוסמך, אבל התהליך הוא פשוט מאוד (5 דקות לכל מתג) ואנחנו גם נוכל לעזור בהפניית חשמלאי מתאים.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div class="sec-head">
+        <span class="label">שאלות</span>
+        <h2>מה שכולם שואלים לפני</h2>
+      </div>
+      <div>
+        <details open><summary>אני ממש לא טכנולוגי. זה בשבילי?</summary><p>בדיוק בשבילכם. בשביל זה קוראים לנו ככה. מדריך AI בווטסאפ מלווה אתכם בכל שלב, ואחר כך צריך לזכור רק ״היי גוגל״.</p></details>
+        <details><summary>זה עובד עם המזגן שיש לי?</summary><p>הפקד החכם עובד עם רוב המזגנים שיש להם שלט רחוק רגיל. ספרו לנו איזה דגם יש לכם ונבדוק.</p></details>
+        <details><summary>מה קורה אם אין אינטרנט?</summary><p>המתגים ממשיכים לעבוד ביד, כמו מתג רגיל. הפקודות הקוליות חוזרות כשהאינטרנט חוזר.</p></details>
+        <details><summary>אפשר להוסיף מוצרים אחר כך?</summary><p>כן. הערכה בנויה כך שאפשר להוסיף לה מוצרים בכל שלב.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <img src="img/room-movie.jpg" alt="" aria-hidden="true">
+    <div class="wrap">
+      <span class="label">ערב רגיל, בית חכם</span>
+      <h2>מספיק לקום להדליק את האור.</h2>
+      <p>כל מה שצריך מגיע בערכה אחת, ומדריך בווטסאפ מלווה אתכם עד שהכול עובד.</p>
+      <a class="btn" href="#kit">מה כלול בערכה <span class="arr" aria-hidden="true">←</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.5 15.5a3.5 3.5 0 0 1 5 0"/></svg></span><b>בית חכם לעצלנים</b></span>
+    <span>פרטי יצירת קשר יתווספו כאן</span>
+    <p class="credit" style="flex-basis:100%">תמונת הרמקול: <a href="https://commons.wikimedia.org/wiki/File:Google_Home_Mini_-_grey.jpg" target="_blank" rel="noopener">Andrea Marchitelli</a>, ברישיון <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.he" target="_blank" rel="noopener">CC BY-SA 4.0</a> (חתוכה).</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var ac=$('ac');
+  var bL=$('cmd-light'), bM=$('cmd-movie'), bA=$('cmd-ac'), bN=$('cmd-night');
+  // which of the four lights are on in each photo
+  var modes={off:[],on:['spots','led','table','floor'],movie:['led','table'],night:[]};
+  var state={mode:'on',ac:false,night:false,shutter:false};
+
+  // Shutter: a strip cut from the real closed-shutter photo slides down behind the window frame.
+  // Glass outline in photo pixels: slanted top, bottom stepped where the sofa hides it.
+  var poly=$('shutter-poly'), simg=$('shutter-img'), shadow=$('shutter-shadow');
+  var TRAVEL=616, BOTTOM=700;
+  var edge=[[997,700],[1145,700],[1175,697],[1205,692],[1235,687],[1269,682]];
+  function topAt(x){return 151-(x-997)*67/272}
+  var p=0, anim=null, timer=null, saidTimer=null;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function drawShutter(v){
+    p=v;
+    var d=(1-v)*TRAVEL, rail=BOTTOM-d;
+    simg.setAttribute('transform','translate(0,'+(-d)+')');
+    var pts=['997,151','1269,84'];
+    for(var i=edge.length-1;i>=0;i--){
+      var x=edge[i][0];
+      pts.push(x+','+Math.max(topAt(x),Math.min(rail,edge[i][1])));
+    }
+    poly.setAttribute('points',pts.join(' '));
+    shadow.setAttribute('y',rail);
+    shadow.setAttribute('opacity',v>0.005&&v<0.99?1:0);
+  }
+  function moveShutter(to,done){
+    if(anim)cancelAnimationFrame(anim);
+    var from=p, dur=reduce?1:2200*Math.abs(to-from), t0=null;
+    function step(t){
+      if(t0===null)t0=t;
+      var k=Math.min(1,(t-t0)/dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      drawShutter(from+(to-from)*e);
+      if(k<1)anim=requestAnimationFrame(step);else{anim=null;done&&done()}
+    }
+    anim=requestAnimationFrame(step);
+  }
+  drawShutter(0);
+
+  // the spoken command appears over the photo for a moment
+  function say(btn){
+    $('said-text').textContent=btn.querySelector('.txt').textContent;
+    $('said').classList.add('show');
+    clearTimeout(saidTimer);
+    saidTimer=setTimeout(function(){$('said').classList.remove('show')},2600);
+  }
+
+  function showImage(m){
+    ['off','on','movie'].forEach(function(x){$('img-'+x).classList.toggle('show',x===m)});
+    $('scene').setAttribute('data-mode',m);
+  }
+  function render(){
+    ['spots','led','table','floor'].forEach(function(l){$('l-'+l).classList.toggle('on',modes[state.mode].indexOf(l)>-1)});
+    $('l-shutter').classList.toggle('closed',state.shutter);
+    ac.classList.toggle('on',state.ac);
+    bL.setAttribute('aria-pressed',state.mode==='on');
+    bM.setAttribute('aria-pressed',state.mode==='movie');
+    bA.setAttribute('aria-pressed',state.ac);
+    bN.setAttribute('aria-pressed',state.night);
+  }
+  // change the lights; if the shutter is down, raise it after the lights have come on
+  function setMode(m){
+    clearTimeout(timer);
+    state.mode=m; state.night=false;
+    showImage(m);
+    if(state.shutter||p>0){
+      state.shutter=false;
+      timer=setTimeout(function(){moveShutter(0)},reduce?0:700);
+    }
+    render();
+  }
+  bL.onclick=function(){say(bL);setMode('on')};
+  bM.onclick=function(){say(bM);setMode(state.mode==='movie'?'on':'movie')};
+  bA.onclick=function(){say(bA);state.ac=!state.ac;state.night=false;render()};
+  bN.onclick=function(){
+    say(bN);
+    clearTimeout(timer);
+    state.mode='night'; state.ac=false; state.night=true; state.shutter=true;
+    showImage('off'); render();
+    moveShutter(1);
+  };
+  showImage('on');
+  render();
+
+  // Builder
+  var base=[['מתגי תאורה חכמים',5],['פקד חכם למזגן',1],['בקר',1],['רמקול חכם של גוגל הום',1]];
+  var addons=[
+    {id:'switch',name:'מתג תאורה חכם נוסף',desc:'לעוד חדר, לעוד מנורה.'},
+    {id:'ac',name:'פקד חכם למזגן נוסף',desc:'לכל מזגן בבית.'},
+    {id:'speaker',name:'רמקול גוגל הום נוסף',desc:'כדי לדבר עם הבית גם מחדר השינה.'},
+    {id:'boiler',name:'מתג חכם לדוד',desc:'מדליקים את הדוד מהמיטה ומקבלים תזכורת לכבות.'},
+    {id:'shutter',name:'מנוע חכם לתריס',desc:'״תפתח את התריסים״ ויש אור.'},
+    {id:'bulb',name:'נורה חכמה',desc:'משנה עוצמה וגוון. מושלם למנורת לילה.'},
+    {id:'plug',name:'שקע חכם',desc:'הופך כל מכשיר לחכם: מאוורר, קומקום, מנורה.'},
+    {id:'motion',name:'חיישן תנועה',desc:'האור במסדרון נדלק לבד בלילה.'},
+    {id:'door',name:'חיישן לדלת או חלון',desc:'הודעה לטלפון כשנפתח משהו.'},
+    {id:'cam',name:'מצלמה לבית',desc:'מציצים הביתה מהטלפון.'}
+  ];
+  var qty={}; addons.forEach(function(a){qty[a.id]=0});
+  var box=$('addons');
+  addons.forEach(function(a){
+    var el=document.createElement('div'); el.className='addon'; el.id='addon-'+a.id;
+    el.innerHTML='<h3>'+a.name+'</h3><p>'+a.desc+'</p><div class="qty"><button type="button" id="plus-'+a.id+'" aria-label="הוספת '+a.name+'">+</button><output id="q-'+a.id+'">0</output><button type="button" id="minus-'+a.id+'" aria-label="הורדת '+a.name+'">−</button></div>';
+    box.appendChild(el);
+    el.querySelector('#plus-'+a.id).onclick=function(){qty[a.id]=Math.min(20,qty[a.id]+1);update()};
+    el.querySelector('#minus-'+a.id).onclick=function(){qty[a.id]=Math.max(0,qty[a.id]-1);update()};
+  });
+  var list=$('sum-list'), count=$('sum-count');
+  function update(){
+    var html='', n=0;
+    base.forEach(function(b){html+='<li class="base"><span>'+b[0]+'</span><span class="q">'+b[1]+'</span></li>'});
+    addons.forEach(function(a){
+      $('q-'+a.id).textContent=qty[a.id];
+      $('addon-'+a.id).classList.toggle('on',qty[a.id]>0);
+      if(qty[a.id]>0){n+=qty[a.id];html+='<li><span>'+a.name+'</span><span class="q">'+qty[a.id]+'</span></li>'}
+    });
+    list.innerHTML=html;
+    count.textContent=n?('ערכה בסיסית ועוד '+n+' תוספות'):'ערכה בסיסית, בלי תוספות (עדיין)';
+  }
+  update();
+
+  function listText(){
+    var t='הערכה שלי, בית חכם לעצלנים:\n';
+    base.forEach(function(b){t+='• '+b[0]+' ('+b[1]+')\n'});
+    addons.forEach(function(a){if(qty[a.id])t+='• '+a.name+' x'+qty[a.id]+'\n'});
+    return t;
+  }
+  // "לרכיבים הנוספים" opens the add-ons section under the kit
+  var moreBtn=$('more-btn'), build=$('build');
+  moreBtn.onclick=function(){
+    var open=build.hidden;
+    build.hidden=!open;
+    moreBtn.setAttribute('aria-expanded',open);
+    if(open) build.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  };
+
+  var hint=$('copy-hint');
+  $('copy').onclick=function(){
+    var t=listText();
+    function fallback(){hint.textContent='לא הצלחנו להעתיק. אפשר לסמן את הרשימה ולהעתיק ידנית.'}
+    try{navigator.clipboard.writeText(t).then(function(){hint.textContent='הרשימה הועתקה. הדביקו אותה בהודעה אלינו.'},fallback)}catch(e){fallback()}
+  };
+})();
+</script>
+
+</body>
+</html>
